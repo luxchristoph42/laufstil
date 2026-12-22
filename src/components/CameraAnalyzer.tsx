@@ -37,13 +37,13 @@ export default function CameraAnalyzer({ onFeedbackUpdate, facingMode }: Props) 
           baseOptions: {
             modelAssetPath:
               "https://googleapis.com",
-            delegate: "GPU", // Nutzt die Smartphone-GPU für flüssige FPS
+            delegate: "GPU",
           },
           runningMode: "VIDEO",
           numPoses: 1,
         });
 
-        // 2. Kamera-Stream anfordern (funktioniert auf Vercel automatisch über HTTPS)
+        // 2. Kamera-Stream anfordern
         stream = await navigator.mediaDevices.getUserMedia({
           video: {
             facingMode: facingMode,
@@ -61,7 +61,7 @@ export default function CameraAnalyzer({ onFeedbackUpdate, facingMode }: Props) 
             renderLoop();
           };
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error(err);
         setError(
           "Kamerazugriff verweigert oder nicht verfügbar. Bitte erlaube den Zugriff in den Chrome-Einstellungen."
@@ -94,14 +94,14 @@ export default function CameraAnalyzer({ onFeedbackUpdate, facingMode }: Props) 
 
             // Skelett-Linien zeichnen
             drawingUtils.drawConnectors(landmarks, PoseLandmarker.POSE_CONNECTIONS, {
-              color: "#10b981", // Emerald-500
+              color: "#10b981",
               lineWidth: 4,
             });
 
             // Gelenkpunkte zeichnen
             drawingUtils.drawLandmarks(landmarks, {
               color: "#ffffff",
-              fillColor: "#06b6d4", // Cyan-500
+              fillColor: "#06b6d4",
               lineWidth: 2,
               radius: 5,
             });
